@@ -22,6 +22,15 @@ for (const rule of [
   assert.ok(config.rules.indexOf(rule) > 0 && config.rules.indexOf(rule) < processIndex);
 }
 assert.ok(processIndex < config.rules.indexOf('DOMAIN-SUFFIX,chatgpt.com,VPS-ChatGPT'));
+for (const rule of [
+  "PROCESS-NAME,Antigravity.exe,VPS-ChatGPT",
+  "PROCESS-PATH-WILDCARD,*\\antigravity\\resources\\bin\\language_server.exe,VPS-ChatGPT",
+  "DOMAIN-SUFFIX,antigravity.google,VPS-ChatGPT",
+  "DOMAIN-SUFFIX,accounts.google.com,VPS-ChatGPT",
+  "DOMAIN-SUFFIX,googleapis.com,VPS-ChatGPT"
+]) {
+  assert.ok(config.rules.indexOf(rule) > processIndex && config.rules.indexOf(rule) < config.rules.indexOf('MATCH,DIRECT'), rule);
+}
 assert.equal(config.rules.at(-2), 'DOMAIN-SUFFIX,freesound.org,DIRECT');
 assert.equal(config.rules.at(-1), 'MATCH,DIRECT');
 assert.equal(config.proxies.find(x => x.name === 'VPS-ChatGPT')['dialer-proxy'], 'VPS-Hop');

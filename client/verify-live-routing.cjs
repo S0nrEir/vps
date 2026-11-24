@@ -86,6 +86,8 @@ function isAirport(chains,proxies) {
   console.log(JSON.stringify({mode:config.mode,tun:config.tun?.enable,hop:hop.now,intranetRuleIndex:company,codexRuleIndex:process}));
   for(const [host,expected] of [
     ['chatgpt.com','VPS-ChatGPT'],['api.openai.com','VPS-ChatGPT'],
+    ['accounts.google.com','VPS-ChatGPT'],['play.google.com','VPS-ChatGPT'],['oauth2.googleapis.com','VPS-ChatGPT'],
+    ['daily-cloudcode-pa.googleapis.com','VPS-ChatGPT'],['generativelanguage.googleapis.com','VPS-ChatGPT'],
     ['www.cloudflare.com','AIRPORT'],['mail.cyou-inc.com','DIRECT'],['www.baidu.com','DIRECT']
   ]) console.log(JSON.stringify(await route(host,expected,proxies.proxies)));
   const {connections}=await api('/connections');

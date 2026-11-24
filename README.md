@@ -98,6 +98,12 @@ Get-CimInstance Win32_Process -Filter "Name='mihomo.exe'" | Select-Object Proces
 - `127.0.0.1:17899` 是固定指向 VPS 的专用 mixed 入口；普通入口 7890 按规则分流。
   没有配置 VPS 故障后自动改用机场出口的回退。
 
+### Antigravity 登录与对话
+
+保持 Clash Party 运行，通过桌面或开始菜单的 Antigravity 快捷方式启动客户端。两处快捷方式均调用 `client/start-antigravity.cmd`。启动器将 Electron 和后台的 HTTP(S) 代理固定到 `127.0.0.1:17899`，禁用 Electron 的 QUIC，保留回环地址供登录回调和本地服务使用。若之前直接运行了 exe，先完全退出再从快捷方式启动。
+
+默认浏览器继续使用 Windows 系统代理 `127.0.0.1:7890`。全局覆写使 Google 账户、Antigravity、Gemini、Google API 和登录页面公用资源命中 `VPS-ChatGPT`。其他浏览器标签页访问这些相同域名时也使用该出口。客户端和浏览器随后共用 `VPS-Hop → VPS-ChatGPT` 链路。
+
 换机器需另行配置机场订阅、SSH 密钥授权和兼容内核，不能只复制 `client/` 就视为部署完成。
 
 | 配置 | 本轮验证范围 |

@@ -17,7 +17,11 @@ const VPS_ONLY_DOMAINS = [
   'chatgpt.com', 'chatgpt.site', 'chatgpt-team.site', 'openai.com',
   'oaistatic.com', 'oaistatsig.com', 'oaiusercontent.com', 'sora.com',
   'openaiapi-site.azureedge.net', 'auth0.com', 'livekit.cloud',
-  'challenges.cloudflare.com', 'featuregates.org', 'statsig.com'
+  'challenges.cloudflare.com', 'featuregates.org', 'statsig.com',
+  'antigravity.google', 'antigravity.google.com', 'accounts.google.com',
+  'myaccount.google.com', 'accounts.youtube.com', 'play.google.com', 'consent.google.com', 'www.google.com', 'gemini.google.com',
+  'googleapis.com', 'gstatic.com', 'googleusercontent.com',
+  'recaptcha.net'
 ];
 function requiresVps(host) {
   host = host.toLowerCase().replace(/\.+$/, '');

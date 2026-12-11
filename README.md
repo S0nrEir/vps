@@ -100,7 +100,9 @@ Get-CimInstance Win32_Process -Filter "Name='mihomo.exe'" | Select-Object Proces
 
 ### Antigravity 登录与对话
 
-保持 Clash Party 运行，通过桌面或开始菜单的 Antigravity 快捷方式启动客户端。两处快捷方式均调用 `client/start-antigravity.cmd`。启动器将 Electron 和后台的 HTTP(S) 代理固定到 `127.0.0.1:17899`，禁用 Electron 的 QUIC，保留回环地址供登录回调和本地服务使用。若之前直接运行了 exe，先完全退出再从快捷方式启动。
+保持 Clash Party 运行，从桌面或开始菜单打开 **Antigravity (VPS)**。这两个独立命名的快捷方式都调用 `client/start-antigravity.cmd`。原版开始菜单项 `Antigravity` 曾被恢复为直接启动 EXE，导致后台直连 Google，加载账号信息时超时。
+
+启动器将 Electron 和后台的 HTTP(S) 代理固定到 `127.0.0.1:17899`，禁用 Electron 的 QUIC，并保留回环地址供登录回调和本地服务使用。如果已经打开了直连实例，先完全退出，再用 **Antigravity (VPS)** 启动，让新进程继承代理。
 
 默认浏览器继续使用 Windows 系统代理 `127.0.0.1:7890`。全局覆写使 Google 账户、Antigravity、Gemini、Google API 和登录页面公用资源命中 `VPS-ChatGPT`。其他浏览器标签页访问这些相同域名时也使用该出口。客户端和浏览器随后共用 `VPS-Hop → VPS-ChatGPT` 链路。
 
